@@ -582,6 +582,30 @@ button {
 .bin { background: rgba(255, 247, 234, 0.14); }
 .bin .slot-face { font-size: 25px; }
 .bin-name { font-size: 10px; opacity: 0.85; }
+.stock-badge {
+  position: absolute; top: -7px; left: -6px; min-width: 20px; padding: 1px 5px;
+  border-radius: 10px; background: #2f6fd6; color: #fff; font-size: 11px; font-weight: bold;
+  line-height: 16px; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,.5); pointer-events: none;
+}
+.stock-badge.low { background: var(--bad); }
+.stock-badge.inline { position: static; display: inline-block; margin-left: 4px; vertical-align: middle; }
+
+/* ---------------------------------------------------------------- おみせ(仕入れ) */
+#screen-shop { padding: 12px; overflow-y: auto; }
+.money-chip { margin-left: auto; padding: 6px 12px; border-radius: 14px; background: rgba(0,0,0,.35); color: #ffd23f; font-weight: bold; font-size: 17px; white-space: nowrap; }
+.shop-note { font-size: 13px; opacity: .85; margin: 4px 4px 12px; line-height: 1.6; }
+#shop-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-bottom: 20px; }
+.shop-card { background: var(--card); color: var(--ink); border-radius: 16px; padding: 10px 8px; text-align: center; box-shadow: 0 3px 0 #c9b79a; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.shop-card .shop-img { width: 48px; height: 48px; }
+.shop-card b { font-size: 16px; }
+.shop-stock { font-size: 13px; opacity: .8; }
+.shop-stock.low { color: #d33; opacity: 1; font-weight: bold; }
+.shop-buy { margin-top: 4px; width: 100%; padding: 9px 4px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: bold; font-size: 14px; box-shadow: 0 3px 0 #b86a00; }
+.shop-buy:active { transform: translateY(2px); box-shadow: 0 1px 0 #b86a00; }
+.shop-buy:disabled { background: #b9ab98; box-shadow: none; }
+.shop-card.bought { animation: pop .4s; }
+.mode-card.shop { background: linear-gradient(120deg, #fff2b8, #ffd45a); box-shadow: 0 4px 0 #b88a12; }
+#result-money { margin-top: 4px; font-size: 18px; font-weight: bold; color: #ffd23f; text-align: center; }
 
 /* ------------------------------------------------------------ スコアポップ */
 .score-pop {
@@ -805,6 +829,10 @@ button {
           <span class="mode-emoji" id="mode-stage-emoji">🍔</span>
           <span class="mode-main"><b>ステージであそぶ</b><small id="mode-stage-sub"></small></span>
         </button>
+        <button id="mode-shop-btn" type="button" class="mode-card shop">
+          <span class="mode-emoji">🛒</span>
+          <span class="mode-main"><b>おみせ(仕入れ)</b><small id="mode-shop-sub"></small></span>
+        </button>
         <button id="mode-daily-btn" type="button" class="mode-card daily">
           <span class="mode-emoji">📅</span>
           <span class="mode-main"><b>カレンダーモード</b><small id="mode-daily-sub"></small></span>
@@ -843,11 +871,23 @@ button {
       <span class="version-label" data-version></span>
     </section>
 
+    <!-- おみせ(食材の仕入れ) -->
+    <section id="screen-shop" class="screen">
+      <header class="select-header">
+        <button id="shop-back-btn" type="button" class="icon-btn">←</button>
+        <h2>おみせ</h2>
+        <span id="shop-money" class="money-chip"></span>
+      </header>
+      <p class="shop-note">ステージで かせいだ お金で 食材を 仕入れよう!<br>バーガーを 作ると 食材の 在庫が へるよ。</p>
+      <div id="shop-list"></div>
+    </section>
+
     <!-- ステージ選択 -->
     <section id="screen-select" class="screen">
       <header class="select-header">
         <button id="back-title-btn" type="button" class="icon-btn">←</button>
         <h2 id="select-title">ステージ選択</h2>
+        <span id="select-money" class="money-chip"></span>
       </header>
       <div id="stage-grid"></div>
     </section>
@@ -915,10 +955,12 @@ button {
         <div id="result-score" class="result-score"></div>
         <div id="result-newbest" class="new-best hidden">🏆 ベスト更新!</div>
       </div>
+      <div id="result-money"></div>
       <div id="result-detail"></div>
       <div class="result-btns">
         <button id="next-btn" type="button" class="big-btn hidden">▶ 次のステージ</button>
         <button id="retry-btn" type="button" class="big-btn sub">↻ もう一度</button>
+        <button id="result-shop-btn" type="button" class="big-btn sub">🛒 おみせで仕入れ</button>
         <button id="select-btn" type="button" class="big-btn sub">📋 ステージ選択</button>
       </div>
     </section>
@@ -1107,7 +1149,7 @@ function saveResult(stageId, stars, score, mode = 'normal') {
   return newBest;
 }
 
-// 解放判定: St.1は常に解放、以降は前ステージで★1以上(モード別)
+// 解放判定: 第1ステージは常に解放、以降は前ステージで★1以上(モード別)
 function isUnlocked(stageId, mode = 'normal') {
   return stageId === 1 || getStars(stageId - 1, mode) >= 1;
 }
@@ -1165,6 +1207,77 @@ function setDifficulty(diff) {
   const d = loadData();
   d.difficulty = diff;
   persist(d);
+}
+
+// ---------------------------------------------------- お金と食材の在庫(全モード共通で持ち越し)
+// 仕入れが必要な食材(ソース・ストローなどの小物は使い放題)
+const STOCKED = ['bun', 'patty', 'cheese', 'lettuce', 'tomato', 'egg'];
+const PACK_SIZE = 10;
+const PACK_PRICE = { bun: 50, patty: 150, cheese: 80, lettuce: 50, tomato: 50, egg: 100 };
+const START_MONEY = 300;
+const START_STOCK = 20;
+
+function wallet() {
+  const d = loadData();
+  let changed = false;
+  if (typeof d.money !== 'number') { d.money = START_MONEY; changed = true; }
+  if (!d.stock) {
+    d.stock = Object.fromEntries(STOCKED.map((id) => [id, START_STOCK]));
+    changed = true;
+  }
+  if (changed) persist(d);
+  return d;
+}
+
+function getMoney() {
+  return wallet().money;
+}
+
+function addMoney(n) {
+  const d = wallet();
+  d.money = Math.max(0, d.money + n);
+  persist(d);
+  return d.money;
+}
+
+function getStock(id) {
+  return wallet().stock[id] || 0;
+}
+
+// 在庫を1つ使う。なければ false
+function useStock(id) {
+  const d = wallet();
+  if (!(d.stock[id] > 0)) return false;
+  d.stock[id]--;
+  persist(d);
+  return true;
+}
+
+// 10こ入りを仕入れる。お金が足りなければ false
+function buyPack(id) {
+  const d = wallet();
+  const price = PACK_PRICE[id];
+  if (d.money < price) return false;
+  d.money -= price;
+  d.stock[id] = (d.stock[id] || 0) + PACK_SIZE;
+  persist(d);
+  return true;
+}
+
+// お金も在庫もなくて詰んだ時の救済: バンズとパティをロボシェフがプレゼント
+function rescueIfBroke() {
+  const d = wallet();
+  const cheapest = Math.min(PACK_PRICE.bun, PACK_PRICE.patty);
+  if (d.money >= cheapest + PACK_PRICE.patty) return false;
+  if (d.stock.bun >= 5 && d.stock.patty >= 5) return false;
+  d.stock.bun = Math.max(d.stock.bun, PACK_SIZE);
+  d.stock.patty = Math.max(d.stock.patty, PACK_SIZE);
+  persist(d);
+  return true;
+}
+
+function yen(n) {
+  return `${n.toLocaleString('ja-JP')}円`;
 }
 
 function isTutorialDone() {
@@ -1249,7 +1362,23 @@ const STAGES = [
     customers: 14, spawnInterval: 4.0, patience: 20, seats: 4,
     grillSlots: 3, fryerSlots: 2, drinkSlots: 1, bins: ['bun', 'cheese', 'lettuce', 'tomato', 'egg', 'straw', 'spice', 'mayo', 'icecream'],
   },
+  {
+    id: 9, name: '夜のにぎわい', desc: '夜も大行列! ポテトもドリンクもフル回転!',
+    mains: ['cheeseburger', 'veggieburger', 'doubleburger', 'deluxeBurger', 'eggBurger'], sides: ['friesSide', 'spicyFries', 'drinkSide', 'floatSide'], sideChance: 0.65,
+    customers: 15, spawnInterval: 3.8, patience: 19, seats: 4,
+    grillSlots: 3, fryerSlots: 2, drinkSlots: 1, bins: ['bun', 'cheese', 'lettuce', 'tomato', 'egg', 'straw', 'spice', 'mayo', 'icecream'],
+  },
+  {
+    id: 10, name: 'バーガー王', desc: '最終ステージ! 5人同時のラッシュを乗り切れ!',
+    mains: ['cheeseburger', 'veggieburger', 'doubleburger', 'deluxeBurger', 'eggBurger'], sides: ['friesSide', 'spicyFries', 'drinkSide', 'floatSide'], sideChance: 0.7,
+    customers: 16, spawnInterval: 3.5, patience: 18, seats: 5,
+    grillSlots: 3, fryerSlots: 2, drinkSlots: 1, bins: ['bun', 'cheese', 'lettuce', 'tomato', 'egg', 'straw', 'spice', 'mayo', 'icecream'],
+  },
 ];
+
+function stageLabel(stage) {
+  return stage.hudLabel || `第${stage.id}ステージ ${stage.name}`;
+}
 
 function getStage(id) {
   return STAGES.find((s) => s.id === id);
@@ -1592,6 +1721,8 @@ function createCookerSlot(kind, hooks, stage = {}) {
   slot.el.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     if (slot.state === 'empty') {
+      // パティは在庫を1枚使う(なければ仕入れ)
+      if (hooks.takeStock && !hooks.takeStock(itemId, slot.el)) return;
       setState('cooking');
       if (kind !== 'grill') sfx.sizzle(); // グリルは焼いている間ずっとジュー
       hooks.onEvent?.('cookStart', kind);
@@ -1643,8 +1774,15 @@ function createBin(itemId, hooks) {
   btn.type = 'button';
   const face = el('span', 'slot-face', sprite(item.binImg || item.img, 'face-img'));
   btn.append(face, el('span', 'bin-name', item.name));
+  if (STOCKED.includes(itemId)) {
+    const badge = el('span', 'stock-badge');
+    badge.dataset.stock = itemId;
+    btn.appendChild(badge);
+  }
   btn.addEventListener('pointerdown', (e) => {
     e.preventDefault();
+    if (!hooks.canAdd()) return;
+    if (hooks.takeStock && !hooks.takeStock(itemId, btn)) return;
     hooks.onAdd(itemId); // 音(ドサッ)は addToPlate 側で鳴らす
   });
   return btn;
@@ -1662,7 +1800,14 @@ function setupStations(container, stage, hooks) {
   for (const [kind, count] of cookers) {
     if (!count) continue;
     const group = el('div', `station-group group-${kind}`);
-    group.appendChild(el('div', 'station-label', COOKER_DEFS[kind].label));
+    const label = el('div', 'station-label', COOKER_DEFS[kind].label);
+    const stockedItem = COOKER_DEFS[kind].item;
+    if (STOCKED.includes(stockedItem)) {
+      const badge = el('span', 'stock-badge inline');
+      badge.dataset.stock = stockedItem;
+      label.appendChild(badge);
+    }
+    group.appendChild(label);
     const row = el('div', 'slots');
     for (let i = 0; i < count; i++) {
       const slot = createCookerSlot(kind, hooks, stage);
@@ -1855,13 +2000,13 @@ function startGame(stage, { onFinish, onEvent }) {
     over: false,
   };
 
-  $('hud-stage').textContent = stage.hudLabel || `St.${stage.id} ${stage.name}`;
+  $('hud-stage').textContent = stageLabel(stage);
   const plateEl = $('plate-stack');
   const sidesEl = $('plate-sides');
   const gameScreen = $('screen-game');
 
   // ステージが上がるほどお店の内装(壁紙)を豪華に。St.1〜8で1枚ずつ、カレンダーは高級。
-  gameScreen.dataset.decor = typeof stage.id === 'number' ? stage.id : 'daily';
+  gameScreen.dataset.decor = typeof stage.id !== 'number' || stage.id >= 10 ? 'daily' : Math.min(stage.id, 8);
 
   // ---------------------------------------------------------------- プレート
   function renderPlate() {
@@ -1886,13 +2031,43 @@ function startGame(stage, { onFinish, onEvent }) {
     state.burgerComplete = nowComplete;
   }
 
-  function addToPlate(itemId) {
+  function canAdd() {
     if (state.over) return false;
     if (state.plate.length >= PLATE_MAX) {
       sfx.error();
       bump($('plate'), 'shake');
       return false;
     }
+    return true;
+  }
+
+  // ---------------------------------------------------------------- 在庫
+  function refreshStock() {
+    for (const b of document.querySelectorAll('#stations [data-stock]')) {
+      const n = stage.freeStock ? '∞' : getStock(b.dataset.stock);
+      b.textContent = n;
+      b.classList.toggle('low', n !== '∞' && n <= 3);
+    }
+  }
+
+  // 在庫を1つ使う。切れていたら、お金があればその場で10こ仕入れる
+  function takeStock(itemId, sourceEl) {
+    if (stage.freeStock || !STOCKED.includes(itemId)) return true;
+    if (useStock(itemId)) { refreshStock(); return true; }
+    if (buyPack(itemId) && useStock(itemId)) {
+      popupScore(`📦しいれ -${PACK_PRICE[itemId]}`, sourceEl, 'tip-label');
+      sfx.tap();
+      refreshStock();
+      return true;
+    }
+    sfx.error();
+    bump(sourceEl, 'shake');
+    popupScore('在庫なし…', sourceEl, 'angry-pop');
+    return false;
+  }
+
+  function addToPlate(itemId) {
+    if (!canAdd()) return false;
     state.plate.push(itemId);
     renderPlate();
     bump($('plate'), 'pop');
@@ -1985,6 +2160,8 @@ function startGame(stage, { onFinish, onEvent }) {
   // ------------------------------------------------------------ ステーション
   const stations = setupStations($('stations'), stage, {
     onAdd: addToPlate,
+    canAdd,
+    takeStock,
     onEvent,
     onBurn: () => {
       state.burnt++;
@@ -2032,6 +2209,7 @@ function startGame(stage, { onFinish, onEvent }) {
 
   renderPlate();
   updateHud();
+  refreshStock();
   rafId = requestAnimationFrame(frame);
 
   return {
@@ -2052,7 +2230,7 @@ function startGame(stage, { onFinish, onEvent }) {
 
 
 // ゲームのバージョン(更新したら上げる)。スタート画面と設定画面の右下に表示。
-const GAME_VERSION = 'v1.1.1';
+const GAME_VERSION = 'v1.2.0';
 document.querySelector('.title-bg').src = document.querySelector('.title-img').src;
 for (const n of document.querySelectorAll('[data-version]')) n.textContent = `バーガークラッシュ ${GAME_VERSION}`;
 
@@ -2092,6 +2270,7 @@ const TUTORIAL_STAGE = {
   customers: 1, spawnInterval: 1, patience: 9999, seats: 1,
   grillSlots: 1, fryerSlots: 0, drinkSlots: 0, bins: ['bun'],
   holdMult: 1000,
+  freeStock: true, // 練習では在庫を使わない
 };
 
 // wait: このイベントが起きたら次へ / next: ボタンで次へ / focus: 光らせる場所
@@ -2206,8 +2385,45 @@ function renderModeSelect() {
   $('mode-stage-sub').textContent = `むずかしさ: ${MODE_LABEL[diff]}  ⭐ ${totalStars(diff)} / ${STAGES.length * 3}`;
   const streak = getStreak();
   $('mode-daily-sub').textContent = streak > 0 ? `🔥 連続 ${streak} 日` : '毎日チャレンジ';
+  $('mode-shop-sub').textContent = `💰 ${yen(getMoney())}  食材を 入荷しよう`;
   show('screen-mode');
 }
+
+// ------------------------------------------------------------ おみせ(仕入れ)
+let shopBack = renderModeSelect;
+
+function renderShop(back = shopBack) {
+  shopBack = back;
+  const money = getMoney();
+  $('shop-money').textContent = `💰 ${yen(money)}`;
+  const list = $('shop-list');
+  list.innerHTML = '';
+  for (const id of STOCKED) {
+    const item = ITEMS[id];
+    const stock = getStock(id);
+    const price = PACK_PRICE[id];
+    const card = el('div', 'shop-card');
+    card.innerHTML = `${sprite(item.binImg || item.img, 'shop-img')}
+      <b>${item.name}</b>
+      <span class="shop-stock ${stock <= 3 ? 'low' : ''}">在庫 ${stock} こ</span>`;
+    const btn = el('button', 'shop-buy', `${PACK_SIZE}こ 仕入れ<br>${yen(price)}`);
+    btn.type = 'button';
+    btn.disabled = money < price;
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (!buyPack(id)) { sfx.error(); return; }
+      sfx.add();
+      renderShop();
+      list.children[STOCKED.indexOf(id)]?.classList.add('bought');
+    });
+    card.appendChild(btn);
+    list.appendChild(card);
+  }
+  show('screen-shop');
+}
+
+$('mode-shop-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.tap(); renderShop(renderModeSelect); });
+$('shop-back-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.tap(); shopBack(); });
 
 $('mode-stage-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.tap(); currentMode = getDifficulty(); renderSelect(); });
 $('mode-daily-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.tap(); currentMode = 'daily'; renderDaily(); });
@@ -2252,6 +2468,7 @@ $('mode-back-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); 
 // -------------------------------------------------------------- ステージ選択
 function renderSelect() {
   $('select-title').textContent = `ステージ選択(${MODE_LABEL[currentMode]})`;
+  $('select-money').textContent = `💰 ${yen(getMoney())}`;
   const grid = $('stage-grid');
   grid.innerHTML = '';
   for (const stage of STAGES) {
@@ -2262,12 +2479,12 @@ function renderSelect() {
     card.type = 'button';
     card.className = `stage-card ${unlocked ? '' : 'locked'} ${currentMode === 'hard' ? 'hard' : ''}`;
     card.innerHTML = unlocked
-      ? `<div class="stage-num">St.${stage.id}</div>
+      ? `<div class="stage-num">第${stage.id}ステージ</div>
          <div class="stage-name">${stage.name}</div>
          <div class="stage-stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
          ${best ? `<div class="stage-best">BEST ${best.toLocaleString('ja-JP')}</div>` : '<div class="stage-best">&nbsp;</div>'}`
-      : `<div class="stage-num">St.${stage.id}</div><div class="stage-lock">🔒</div>
-         <div class="stage-best">前のSt.★1で解放</div>`;
+      : `<div class="stage-num">第${stage.id}ステージ</div><div class="stage-lock">🔒</div>
+         <div class="stage-best">前のステージで★1</div>`;
     if (unlocked) {
       card.addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.tap(); play(stage.id); });
     }
@@ -2297,9 +2514,19 @@ $('daily-back-btn').addEventListener('pointerdown', (e) => { e.preventDefault();
 $('daily-modes-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.tap(); renderModeSelect(); });
 
 // ------------------------------------------------------------------- ゲーム
+// 足りなそうな食材(このステージで使うもの)の名前一覧
+function lowStockNames(stage) {
+  const used = new Set(['patty', ...stage.bins]);
+  return STOCKED.filter((id) => used.has(id) && getStock(id) < 5).map((id) => ITEMS[id].name);
+}
+
 function showBanner(stage) {
   const banner = $('stage-banner');
-  banner.innerHTML = `<div class="banner-title">${stage.hudLabel || `St.${stage.id} ${stage.name}`}</div><div class="banner-desc">${stage.desc}</div>`;
+  const gift = rescueIfBroke();
+  const low = lowStockNames(stage);
+  const note = gift ? '<div class="banner-desc">🤖 ロボシェフから バンズとパティの プレゼント!</div>'
+    : low.length ? `<div class="banner-desc">📦 ${low.join('・')}が 少ないよ! なくなると その場で 仕入れるよ</div>` : '';
+  banner.innerHTML = `<div class="banner-title">${stageLabel(stage)}</div><div class="banner-desc">${stage.desc}</div>${note}`;
   banner.classList.remove('hidden');
   setTimeout(() => banner.classList.add('hidden'), 2200);
 }
@@ -2374,6 +2601,10 @@ function renderResult(result) {
     best = Math.max(prevBest, result.score);
   }
 
+  // かせいだお金は持ち越し(スコア = 売上)
+  const money = addMoney(result.score);
+  $('result-money').textContent = `💰 +${yen(result.score)} かせいだ!  所持金 ${yen(money)}`;
+
   $('result-title').textContent = cleared ? '🎉 クリア!' : '😢 クリアならず…';
   $('result-score').textContent = result.score.toLocaleString('ja-JP');
   $('result-newbest').classList.toggle('hidden', !newBest || result.score === 0);
@@ -2418,6 +2649,7 @@ function renderResult(result) {
   };
   $('select-btn').textContent = mode === 'daily' ? '📅 カレンダー' : '📋 ステージ選択';
   $('select-btn').onpointerdown = (e) => { e.preventDefault(); sfx.tap(); backToHub(); };
+  $('result-shop-btn').onpointerdown = (e) => { e.preventDefault(); sfx.tap(); renderShop(backToHub); };
 
   show('screen-result');
 }
