@@ -794,14 +794,14 @@ function sprite(name, cls = '') {
 // img系: imgRaw=調理中/生, imgDone=完成(=盛り付け表示), imgBurnt=焦げ, imgEmpty=空(注ぐ前)
 const ITEMS = {
   bun:     { emoji: '🍞', name: 'バンズ',   source: 'bin',   img: 'bun_top', binImg: 'bun_combo' },
-  patty:   { emoji: '🥩', name: 'パティ',   source: 'grill', cookTime: 3.5, holdTime: 5,
+  patty:   { emoji: '🥩', name: 'パティ',   source: 'grill', cookTime: 3.5, holdTime: 12.5,
              imgRaw: 'patty_raw', imgDone: 'patty_cooked', imgBurnt: 'patty_burnt', img: 'patty_cooked',
              // グリル台の見た目(空/焼いてる時/焼き上がり/焦げ)
              cookImg: { empty: 'grill_empty', cooking: 'grill_raw', done: 'grill_done', burnt: 'grill_burnt' } },
   cheese:  { emoji: '🧀', name: 'チーズ',   source: 'bin',   img: 'cheese' },
   lettuce: { emoji: '🥬', name: 'レタス',   source: 'bin',   img: 'lettuce' },
   tomato:  { emoji: '🍅', name: 'トマト',   source: 'bin',   img: 'tomato' },
-  fries:   { emoji: '🍟', name: 'ポテト',   source: 'fryer', cookTime: 4.5, holdTime: 6,
+  fries:   { emoji: '🍟', name: 'ポテト',   source: 'fryer', cookTime: 4.5, holdTime: 15,
              imgRaw: 'fries', imgDone: 'fries', img: 'fries',
              // フライヤーの見た目(空/揚げてる時)
              cookImg: { empty: 'fryer_empty', cooking: 'fryer_cook', done: 'fryer_cook' } },
@@ -1092,7 +1092,7 @@ function applyDifficulty(stage, mode) {
       sideChance: +(stage.sideChance * 0.5).toFixed(2),
       maxSides: 1,
       cookMult: 0.8,
-      holdMult: 3,
+      holdMult: 2,
     };
   }
   if (mode !== 'hard') return scaled;
