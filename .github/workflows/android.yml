@@ -1,0 +1,79 @@
+# Android アプリ(Google Play 用)をビルドする。
+# - Secrets に署名鍵が登録されていれば: ストア提出用の .aab(署名済み)と、端末に入れて試せる .apk を作る
+# - 登録されていなければ: 試し用のデバッグ版 .apk だけ作る
+# できたファイルは、Actions の実行結果ページ下部「Artifacts」からダウンロードできる。
+name: Android build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/**']
+    paths:
+      - index.html
+      - privacy.html
+      - manifest.webmanifest
+      - icons/**
+      - android/**
+      - capacitor.config.json
+      - package.json
+      - package-lock.json
+      - scripts/**
+      - .github/workflows/android.yml
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Web ファイルをアプリに入れる
+        run: |
+          npm ci
+          npm run build:web
+          npx cap sync android
+
+      - name: 署名鍵を用意(Secrets がある場合のみ)
+        if: env.HAS_KEYSTORE == 'true'
+        run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+
+      - name: リリース版をビルド(.aab と .apk)
+        if: env.HAS_KEYSTORE == 'true'
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/upload.keystore
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon bundleRelease assembleRelease
+
+      - name: デバッグ版をビルド(.apk)
+        if: env.HAS_KEYSTORE != 'true'
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: burger-crush-android
+          path: |
+            android/app/build/outputs/bundle/release/*.aab
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: 鍵ファイルを消す
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.keystore"

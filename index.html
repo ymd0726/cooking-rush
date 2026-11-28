@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#2b1a0e" />
   <title>🍔 バーガークラッシュ</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="バーガークラッシュ" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>" />
   <style>
 /* 🍔 バーガークラッシュ — スマホ縦画面前提のレイアウト */
@@ -58,8 +65,8 @@ button {
   height: 100dvh;
   margin: 0 auto;
   overflow: hidden;
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
+  padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
 }
 
 .screen {
@@ -141,6 +148,14 @@ button {
 }
 
 /* ---------------------------------------------------------- バージョン表記 */
+.privacy-link {
+  display: block;
+  margin: 18px auto 28px;
+  text-align: center;
+  font-size: 13px;
+  color: #fff;
+  opacity: 0.75;
+}
 .version-label {
   position: absolute;
   right: 8px; bottom: 6px;
@@ -222,7 +237,7 @@ button {
 }
 .title-art {
   position: relative;
-  width: min(100%, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 1086 / 1448));
+  width: min(100%, calc((100dvh - var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) - var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))) * 1086 / 1448));
   aspect-ratio: 1086 / 1448;
 }
 /* 絵の中の「スタート」ボタンの位置に透明ボタンを重ねる */
@@ -500,7 +515,7 @@ button {
 #stations {
   background: var(--panel);
   border-top: 3px solid rgba(255, 255, 255, 0.12);
-  padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+  padding: 8px 10px calc(10px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -868,6 +883,7 @@ button {
       <div class="settings-label">効果音</div>
       <button id="settings-sound-btn" type="button" class="mode-card"></button>
       <button id="settings-tutorial-btn" type="button" class="big-btn">🤖 チュートリアルをもう一回</button>
+      <a class="privacy-link" href="privacy.html">プライバシーポリシー</a>
       <span class="version-label" data-version></span>
     </section>
 
@@ -1491,6 +1507,13 @@ function unlock() {
   }
   if (ctx.state === 'suspended') ctx.resume();
 }
+
+// アプリが裏に回ったら音を止め、戻ったら再開する(ゲーム自体は requestAnimationFrame が止まるので一時停止される)
+document.addEventListener('visibilitychange', () => {
+  if (!ctx) return;
+  if (document.hidden) ctx.suspend();
+  else ctx.resume();
+});
 
 function toggleMute() {
   muted = !muted;
@@ -2230,7 +2253,7 @@ function startGame(stage, { onFinish, onEvent }) {
 
 
 // ゲームのバージョン(更新したら上げる)。スタート画面と設定画面の右下に表示。
-const GAME_VERSION = 'v1.2.0';
+const GAME_VERSION = 'v1.3.0';
 document.querySelector('.title-bg').src = document.querySelector('.title-img').src;
 for (const n of document.querySelectorAll('[data-version]')) n.textContent = `バーガークラッシュ ${GAME_VERSION}`;
 
@@ -2659,6 +2682,14 @@ document.addEventListener('pointerdown', unlock, { capture: true });
 document.addEventListener('dblclick', (e) => e.preventDefault());
 
 renderTitle();
+
+// ------------------------------------------------------- オフライン対応(PWA)
+// Web版(https)のときだけ service worker を登録する。アプリ版(Capacitor)はファイルを内蔵しているので不要。
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !window.Capacitor) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
 
   </script>
 </body>
