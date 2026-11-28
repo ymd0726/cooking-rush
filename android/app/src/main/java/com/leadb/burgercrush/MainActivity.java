@@ -1,4 +1,4 @@
-package io.github.ymd0726.burgercrush;
+package com.leadb.burgercrush;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

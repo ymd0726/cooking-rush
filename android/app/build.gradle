@@ -14,10 +14,10 @@ def signingValue = { String key, String envName ->
 def releaseStoreFile = signingValue('storeFile', 'ANDROID_KEYSTORE_PATH')
 
 android {
-    namespace = "io.github.ymd0726.burgercrush"
+    namespace = "com.leadb.burgercrush"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.github.ymd0726.burgercrush"
+        applicationId "com.leadb.burgercrush"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // ストアに出すたびに versionCode を 1 ずつ上げる。versionName はゲームの GAME_VERSION と合わせる。
