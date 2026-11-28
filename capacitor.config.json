@@ -1,0 +1,15 @@
+{
+  "appId": "io.github.ymd0726.burgercrush",
+  "appName": "バーガークラッシュ",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#2b1a0e"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}
