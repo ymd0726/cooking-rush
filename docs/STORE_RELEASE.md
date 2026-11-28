@@ -41,7 +41,7 @@ Web ゲームを Google Play に出す方法は主に2つあります。
 ### ② プライバシーポリシーを仕上げて公開する
 
 1. `privacy.html` の「8. お問い合わせ」と英語版の Contact にある `【運営者名】` と `【連絡先メールアドレス】` を書き換える（ストアに表示される開発者名と同じ名前にする。メールアドレスはストアにも公開されるので、専用のものを作るのがおすすめ）
-2. GitHub の `cooking-rush` リポジトリ → Settings → Pages → Branch を `main`・`/ (root)` にして Save
+2. このPRを main にマージする（GitHub Pages はすでに有効なので、自動で公開されます）
 3. 数分後に https://ymd0726.github.io/cooking-rush/privacy.html が開けば OK（この URL を Play Console に入れます）
 
 ### ③ 署名鍵（アップロード鍵）を作る
