@@ -557,6 +557,7 @@ button {
   text-align: left;
 }
 .mode-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #c9b79a; }
+.mode-card.easy { background: linear-gradient(120deg, #d6ecff, #9fd0ff); box-shadow: 0 4px 0 #3f7fb8; }
 .mode-card.hard { background: linear-gradient(120deg, #ffd7b0, #ff9f5a); box-shadow: 0 4px 0 #c2591c; }
 .mode-card.daily { background: linear-gradient(120deg, #cfe9c0, #9fd67f); box-shadow: 0 4px 0 #4f8c39; }
 .mode-emoji { font-size: 40px; line-height: 1; }
@@ -675,6 +676,10 @@ button {
         <h2>モード選択</h2>
       </header>
       <div id="mode-list">
+        <button id="mode-easy-btn" type="button" class="mode-card easy">
+          <span class="mode-emoji">🐣</span>
+          <span class="mode-main"><b>簡単モード</b><small id="mode-easy-sub"></small></span>
+        </button>
         <button id="mode-normal-btn" type="button" class="mode-card normal">
           <span class="mode-emoji">🍔</span>
           <span class="mode-main"><b>普通モード</b><small id="mode-normal-sub"></small></span>
@@ -712,7 +717,7 @@ button {
         <div id="daily-best"></div>
         <p class="daily-note">今日の日付でお題が変わる日替わりチャレンジ。<br>毎日プレイして連続日数(ストリーク)を伸ばそう!</p>
         <button id="daily-play-btn" type="button" class="big-btn">▶ 今日のチャレンジ</button>
-        <button id="daily-modes-btn" type="button" class="big-btn sub">🍔🔥 ほかのモードで遊ぶ</button>
+        <button id="daily-modes-btn" type="button" class="big-btn sub">🐣🍔🔥 ほかのモードで遊ぶ</button>
       </div>
     </section>
 
@@ -878,6 +883,7 @@ function matchBurger(stackIds) {
 //
 // 構造: {
 //   normal: { stars:{id:n}, best:{id:score} },
+//   easy:   { stars, best },
 //   hard:   { stars, best },
 //   daily:  { bests:{ 'YYYY-MM-DD':score }, streak, last },
 //   muted
@@ -1072,8 +1078,23 @@ const PATIENCE_MULT = 1.5;
 
 // 難易度モディファイア。全モードで patience を PATIENCE_MULT 倍にし、
 // 'hard' はさらに時間を詰めて客数を増やし、全調味料と調味料バーガーを追加する。
+// 'easy' は子ども向け: 待ち時間を長く・来店をゆっくり・客数少なめ、
+//   焦げるまでの時間を大幅に延ばし、焼き上がりも少し早く、サイドは最大1品。
 function applyDifficulty(stage, mode) {
   const scaled = { ...stage, patience: Math.round(stage.patience * PATIENCE_MULT) };
+  if (mode === 'easy') {
+    return {
+      ...scaled,
+      patience: Math.round(scaled.patience * 1.6),
+      spawnInterval: +(stage.spawnInterval * 1.35).toFixed(2),
+      customers: Math.max(4, stage.customers - 3),
+      seats: Math.min(stage.seats, 3),
+      sideChance: +(stage.sideChance * 0.5).toFixed(2),
+      maxSides: 1,
+      cookMult: 0.8,
+      holdMult: 3,
+    };
+  }
   if (mode !== 'hard') return scaled;
   return {
     ...scaled,
@@ -1271,9 +1292,13 @@ function faceFor(item, state) {
 }
 
 // 焼く/揚げる/注ぐ の1口分
-function createCookerSlot(kind, hooks) {
+function createCookerSlot(kind, hooks, stage = {}) {
   const itemId = COOKER_DEFS[kind].item;
-  const item = ITEMS[itemId];
+  const base = ITEMS[itemId];
+  // 簡単モードなどはステージ側の倍率で 調理時間/焦げるまでの時間 を調整
+  const item = { ...base,
+    cookTime: base.cookTime * (stage.cookMult || 1),
+    holdTime: base.holdTime * (stage.holdMult || 1) };
   const canBurn = item.source !== 'drink';
 
   const slot = {
@@ -1375,7 +1400,7 @@ function setupStations(container, stage, hooks) {
     group.appendChild(el('div', 'station-label', COOKER_DEFS[kind].label));
     const row = el('div', 'slots');
     for (let i = 0; i < count; i++) {
-      const slot = createCookerSlot(kind, hooks);
+      const slot = createCookerSlot(kind, hooks, stage);
       slots.push(slot);
       row.appendChild(slot.el);
     }
@@ -1422,7 +1447,7 @@ function makeOrder(stage) {
   const sides = [...stage.sides].sort(() => Math.random() - 0.5);
   let added = 0;
   for (const side of sides) {
-    if (added >= 2) break;
+    if (added >= (stage.maxSides ?? 2)) break;
     if (Math.random() < stage.sideChance) {
       products.push(side);
       added++;
@@ -1756,9 +1781,9 @@ function startGame(stage, { onFinish }) {
 
 
 let current = null; // 実行中のゲーム
-let currentMode = 'normal'; // 'normal' | 'hard' | 'daily'
+let currentMode = 'normal'; // 'easy' | 'normal' | 'hard' | 'daily'
 
-const MODE_LABEL = { normal: '普通', hard: '難しい', daily: 'カレンダー' };
+const MODE_LABEL = { easy: '簡単', normal: '普通', hard: '難しい', daily: 'カレンダー' };
 
 function show(id) {
   for (const s of document.querySelectorAll('.screen')) s.classList.remove('active');
@@ -1783,6 +1808,7 @@ $('start-btn').addEventListener('pointerdown', (e) => {
 // -------------------------------------------------------------- モード選択
 function renderModeSelect() {
   // 各モードの進捗サマリ
+  $('mode-easy-sub').textContent = `⭐ ${totalStars('easy')} / ${STAGES.length * 3}`;
   $('mode-normal-sub').textContent = `⭐ ${totalStars('normal')} / ${STAGES.length * 3}`;
   $('mode-hard-sub').textContent = `⭐ ${totalStars('hard')} / ${STAGES.length * 3}`;
   const streak = getStreak();
@@ -1790,6 +1816,7 @@ function renderModeSelect() {
   show('screen-mode');
 }
 
+$('mode-easy-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.tap(); currentMode = 'easy'; renderSelect(); });
 $('mode-normal-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.tap(); currentMode = 'normal'; renderSelect(); });
 $('mode-hard-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.tap(); currentMode = 'hard'; renderSelect(); });
 $('mode-daily-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.tap(); currentMode = 'daily'; renderDaily(); });
