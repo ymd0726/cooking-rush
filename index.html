@@ -72,6 +72,64 @@ button {
 
 .hidden { display: none !important; }
 
+
+/* ------------------------------------------------------- ロボットのチュートリアル */
+#tutorial {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 16px 16px 24px;
+  background: rgba(20, 8, 0, 0.72);
+  animation: tut-fade 0.25s ease-out;
+}
+@keyframes tut-fade { from { opacity: 0; } to { opacity: 1; } }
+#tut-skip {
+  position: absolute;
+  top: 12px; right: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 14px;
+  font-weight: bold;
+}
+#tut-bubble {
+  position: relative;
+  width: min(100%, 400px);
+  margin-bottom: 18px;
+  padding: 16px 18px 14px;
+  border-radius: 22px;
+  background: #fffaf0;
+  color: #3a2008;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+  text-align: left;
+}
+#tut-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -16px; left: 70px;
+  border: 10px solid transparent;
+  border-top: 16px solid #fffaf0;
+  border-bottom: 0;
+}
+#tut-text { font-size: 18px; line-height: 1.7; font-weight: bold; min-height: 3.4em; }
+#tut-pics { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 0; margin-top: 8px; font-size: 22px; }
+#tut-pics:empty { display: none; }
+#tut-pics .sprite { width: 56px; height: 56px; object-fit: contain; }
+#tut-dots { margin-top: 8px; text-align: center; letter-spacing: 4px; font-size: 12px; color: #c9a77a; }
+#tut-dots b { color: #ff8a00; }
+#tut-bottom { display: flex; align-items: flex-end; width: min(100%, 400px); gap: 8px; }
+#tut-robot { width: 130px; flex: none; animation: robo-in 0.45s cubic-bezier(.2,1.4,.5,1) both, robo-bob 1.6s 0.45s ease-in-out infinite; }
+#tut-robot.talk .robo-mouth { animation: robo-talk 0.25s 3 alternate; }
+@keyframes robo-in { from { transform: translateY(160px) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes robo-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+@keyframes robo-talk { to { transform: scaleY(0.3); } }
+.robo-mouth { transform-box: fill-box; transform-origin: center; }
+#tut-next { flex: 1; margin: 0 0 18px; width: auto; }
+
 /* ---------------------------------------------------------------- 汎用ボタン */
 .big-btn {
   display: block;
@@ -688,6 +746,37 @@ button {
       <div class="title-art">
         <button id="start-btn" type="button" aria-label="スタート"></button>
         <p id="title-stars" class="title-stars"></p>
+      </div>
+      <!-- スタート後: ロボットが遊び方を説明 -->
+      <div id="tutorial" class="hidden">
+        <button id="tut-skip" type="button">スキップ ⏭</button>
+        <div id="tut-bubble">
+          <div id="tut-text"></div>
+          <div id="tut-pics"></div>
+          <div id="tut-dots"></div>
+        </div>
+        <div id="tut-bottom">
+          <svg id="tut-robot" viewBox="0 0 140 170" aria-hidden="true">
+            <line x1="70" y1="10" x2="70" y2="28" stroke="#8aa4b8" stroke-width="4"/>
+            <circle cx="70" cy="9" r="7" fill="#ff5a3c"/>
+            <rect x="22" y="28" width="96" height="74" rx="22" fill="#cfe2f0" stroke="#5d7a90" stroke-width="4"/>
+            <rect x="34" y="42" width="72" height="44" rx="14" fill="#23344a"/>
+            <circle cx="55" cy="62" r="8" fill="#6ff0ff"/><circle cx="85" cy="62" r="8" fill="#6ff0ff"/>
+            <circle cx="57" cy="59" r="2.5" fill="#fff"/><circle cx="87" cy="59" r="2.5" fill="#fff"/>
+            <rect class="robo-mouth" x="60" y="74" width="20" height="6" rx="3" fill="#ff9fb0"/>
+            <circle cx="30" cy="80" r="0" fill="none"/>
+            <rect x="12" y="52" width="12" height="24" rx="5" fill="#8aa4b8"/><rect x="116" y="52" width="12" height="24" rx="5" fill="#8aa4b8"/>
+            <path d="M44 30 Q44 6 70 8 Q96 6 96 30 Z" fill="#fff" stroke="#d9d0c0" stroke-width="3"/>
+            <rect x="40" y="24" width="60" height="10" rx="4" fill="#fff" stroke="#d9d0c0" stroke-width="3"/>
+            <rect x="36" y="106" width="68" height="46" rx="16" fill="#cfe2f0" stroke="#5d7a90" stroke-width="4"/>
+            <rect x="52" y="116" width="36" height="20" rx="6" fill="#ffd23f"/>
+            <text x="70" y="131" text-anchor="middle" font-size="13" font-weight="bold" fill="#b35a00">CHEF</text>
+            <rect x="14" y="110" width="20" height="12" rx="6" fill="#8aa4b8" transform="rotate(-30 24 116)"/>
+            <rect x="106" y="110" width="20" height="12" rx="6" fill="#8aa4b8" transform="rotate(30 116 116)"/>
+            <rect x="46" y="152" width="16" height="14" rx="5" fill="#5d7a90"/><rect x="78" y="152" width="16" height="14" rx="5" fill="#5d7a90"/>
+          </svg>
+          <button id="tut-next" type="button" class="big-btn">つぎへ ▶</button>
+        </div>
       </div>
     </section>
 
@@ -1819,12 +1908,60 @@ function renderTitle() {
   show('screen-title');
 }
 
-// 「スタート」→ モード選択(簡単/普通/難しい/カレンダー)。
+// 「スタート」→ ロボットのチュートリアル → モード選択(簡単/普通/難しい/カレンダー)。
+const TUTORIAL = [
+  { text: 'やあ! ぼくは ロボシェフ🤖<br>ハンバーガー屋さんの お仕事を 教えるよ!', pics: ['product_burger'] },
+  { text: '🔥 グリルを タップすると パティが 焼けるよ。<br>焼けたら タップして 取ろう!', pics: ['grill_raw', '→', 'grill_done'] },
+  { text: '⚠️ ほうっておくと こげちゃうよ!<br>こげたら タップして すてよう。', pics: ['grill_done', '→', 'grill_burnt'] },
+  { text: '🧺 バンズや チーズを タップして<br>お皿に のせよう!', pics: ['bun_combo', '+', 'patty_cooked', '+', 'cheese'] },
+  { text: '💬 お客さんの 注文を よく見てね。<br>同じに なったら お客さんを タップして わたそう!', pics: ['burger_cheese', '→', 'cust_f_happy'] },
+  { text: '⏰ はやく わたすと チップが もらえるよ💰<br>はじめてなら 🐣かんたんモード が おすすめ!', pics: ['cust_m_happy', 'cust_f_happy'] },
+];
+let tutStep = 0;
+
+function showTutorialStep() {
+  const step = TUTORIAL[tutStep];
+  $('tut-text').innerHTML = step.text;
+  $('tut-pics').innerHTML = (step.pics || [])
+    .map((p) => (/^[a-z_]+$/.test(p) ? sprite(p) : `<span>${p}</span>`)).join('');
+  $('tut-dots').innerHTML = TUTORIAL.map((_, i) => (i === tutStep ? '<b>●</b>' : '●')).join('');
+  $('tut-next').textContent = tutStep === TUTORIAL.length - 1 ? 'あそぶ! 🍔' : 'つぎへ ▶';
+  const robot = $('tut-robot');
+  robot.classList.remove('talk');
+  void robot.getBoundingClientRect(); // 口パクを毎回再生
+  robot.classList.add('talk');
+}
+
+function openTutorial() {
+  tutStep = 0;
+  $('tutorial').classList.remove('hidden');
+  // ロボットの登場アニメを毎回再生
+  const robot = $('tut-robot');
+  robot.style.animation = 'none';
+  void robot.getBoundingClientRect();
+  robot.style.animation = '';
+  showTutorialStep();
+}
+
+function closeTutorial() {
+  $('tutorial').classList.add('hidden');
+  renderModeSelect();
+}
+
+function nextTutorial() {
+  if (tutStep >= TUTORIAL.length - 1) return closeTutorial();
+  tutStep++;
+  showTutorialStep();
+}
+
 $('start-btn').addEventListener('pointerdown', (e) => {
   e.preventDefault();
   sfx.tap();
-  renderModeSelect();
+  openTutorial();
 });
+$('tut-next').addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.tap(); nextTutorial(); });
+$('tut-bubble').addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.tap(); nextTutorial(); });
+$('tut-skip').addEventListener('pointerdown', (e) => { e.preventDefault(); sfx.tap(); closeTutorial(); });
 
 // -------------------------------------------------------------- モード選択
 function renderModeSelect() {
