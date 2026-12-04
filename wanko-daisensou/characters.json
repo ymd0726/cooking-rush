@@ -843,9 +843,10 @@
       "team": "敵",
       "status": "日本編 第1章ボス",
       "art": 7,
-      "design": "西表島に登場する白い大きな浮遊頭。",
+      "design": "体のない白い横顔。目を閉じ、頬骨と耳、鼻筋の輪郭がくっきり。",
       "attack": "大きな口を開く。",
-      "source": "https://www.bandai.co.jp/candy/products/2023/4570117911873000.html"
+      "source": "https://www.bandai.co.jp/candy/products/2023/4570117911873000.html",
+      "practiceUrl": "./index.html?v=5.8&view=kaoru"
     },
     {
       "id": "109",

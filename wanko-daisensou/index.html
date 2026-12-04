@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>わんこ大戦争 Ver.5.7</title><style>
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>わんこ大戦争 Ver.5.8</title><style>
 *{box-sizing:border-box}html,body{margin:0;background:#101a26;color:white;font-family:system-ui,sans-serif;overscroll-behavior:none}body{min-height:100dvh;display:grid;place-items:center}#wrap{width:min(100vw,177.7778vh);width:min(100vw,177.7778dvh);position:relative;aspect-ratio:16/9;background:#241b16;overflow:hidden;touch-action:none;user-select:none}canvas{width:100%;height:100%;display:block}#rotate{display:none;text-align:center;font-size:13px;padding:8px;color:#dce8ef}#full{position:absolute;right:8px;bottom:8px;background:#152232bb;color:white;border:1px solid #fff7;border-radius:7px;padding:5px 8px;font-size:11px;cursor:pointer;z-index:2}#full:disabled{display:none}@media(orientation:portrait){body{align-content:center}#rotate{display:block}}@media(orientation:landscape){#wrap{width:min(100vw,177.7778vh);width:min(100vw,177.7778dvh)}}
 #menuHits{position:absolute;inset:0;pointer-events:none;display:none}#menuHits button{position:absolute;pointer-events:auto;cursor:pointer;background:transparent;border:0;border-radius:18px;color:transparent;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#menuHits button:focus-visible{outline:3px solid white}#menuHits button:active{background:#ffffff38}#wrap{width:100vw;max-width:177.7778vh;width:min(100vw,177.7778vh);width:min(100vw,177.7778dvh)}body{min-height:100vh;min-height:100dvh}#full{display:none}
 #boot{position:absolute;inset:0;z-index:5;background:linear-gradient(135deg,#ffb000,#ffdf52);display:grid;place-content:center;text-align:center;padding:12px;color:#201b16}#boot[hidden]{display:none}#boot strong{font-size:clamp(24px,7vw,56px);text-shadow:1px 2px white}#boot p{background:#fff8df;padding:8px;border-radius:8px;font-size:clamp(12px,2.5vw,18px);max-width:580px}#boot button{padding:8px;background:#fff;border:2px solid #333;border-radius:8px}#wrap{touch-action:manipulation}canvas{touch-action:none}
@@ -393,13 +393,41 @@ function japanBossSprite(k,x,y,size,dir,phase=0,attack=0){
  const E=(x,y,rx,ry,c=W,w=3)=>ellipse(x,y,rx,ry,c,w?I:null,w),P=(pts,c=W,w=3)=>path(pts,c,w?I:null,w),L=(pts,c=I,w=3)=>line(pts,c,w);
  function shape(b,c=W,w=3){g.beginPath();b();g.closePath();g.fillStyle=c;g.fill();if(w){g.strokeStyle=I;g.lineWidth=w;g.lineJoin='round';g.stroke();}}
  if(k===7){
-  g.translate(a*9,-a*4);g.rotate(a*.10);
-  shape(()=>{g.moveTo(37,-61);g.bezierCurveTo(39,-56,45,-55,44,-48);g.lineTo(40,-45);g.bezierCurveTo(44,-42,47,-39,43,-35);g.bezierCurveTo(48,-25,42,-19,34,-17);g.bezierCurveTo(36,-10,26,-8,13,-10);g.bezierCurveTo(-18,-7,-42,-26,-41,-58);g.bezierCurveTo(-43,-87,-26,-111,0,-111);g.bezierCurveTo(29,-112,39,-93,37,-61);});
-  E(-24,-58,7,10,W,2.4);L([[-26,-62],[-21,-57],[-26,-53]],I,1.6);
-  L([[9,-72],[16,-71],[21,-73]],I,1.8);L([[26,-71],[30,-70],[33,-72]],I,1.7);
-  L([[10,-78],[16,-79],[21,-77]],I,1.5);L([[26,-77],[32,-76]],I,1.4);
-  if(a>.16){E(28,-31+a*4,13+a*6,11+a*9,'#272028',2.5);E(31,-26+a*7,8+a*3,5+a*3,'#c6636e',0);L([[22,-41],[36,-40]],W,2.3);}
-  else{L([[35,-41],[41,-39],[36,-36],[41,-34]],I,2.3);L([[35,-31],[30,-29]],'#b3989e',1.4);}
+  // A floating white profile, not a round front-facing mascot.
+  const jaw=a>.2?a*11:0,J=-15+jaw;
+  g.translate(a*7,-a*3);g.rotate(a*.07);
+  shape(()=>{
+   g.moveTo(-47,-69);g.bezierCurveTo(-49,-87,-42,-105,-28,-111);
+   g.bezierCurveTo(-17,-115,-5,-119,4,-119);g.bezierCurveTo(10,-119,15,-115,19,-113);
+   g.bezierCurveTo(25,-110,31,-105,34,-99);g.bezierCurveTo(39,-93,39,-87,42,-83);
+   g.bezierCurveTo(44,-79,42,-75,42,-70);g.bezierCurveTo(42,-64,45,-59,50,-54);
+   g.bezierCurveTo(53,-51,49,-48,43,-45);g.bezierCurveTo(39,-43,43,-40,46,-38);
+   g.bezierCurveTo(51,-37,51,-33,47,-31);g.bezierCurveTo(47,-27+jaw,50,-22+jaw,47,J);
+   g.bezierCurveTo(43,J+6,34,J+7,26,J+4);g.bezierCurveTo(17,J,13,-14+jaw,7,-15+jaw);
+   g.bezierCurveTo(-5,-15,-16,-19,-22,-24);g.bezierCurveTo(-29,-31,-42,-34,-43,-47);
+   g.bezierCurveTo(-48,-52,-47,-61,-47,-69);
+  },'#fffefa',2.9);
+  // Lines in the ear, temple, and cheek carry the likeness at small sizes.
+  shape(()=>{g.moveTo(-19,-61);g.bezierCurveTo(-25,-74,-35,-74,-36,-63);g.bezierCurveTo(-37,-57,-32,-48,-25,-47);g.bezierCurveTo(-20,-45,-17,-47,-16,-49);},'#f5f0eb',1.7);
+  L([[-33,-64],[-28,-66],[-23,-61],[-25,-57],[-28,-57],[-24,-52],[-20,-52]],I,1.7);
+  L([[-9,-82],[-7,-75],[-8,-68]],'#554b52',1.3);
+  L([[1,-62],[5,-58],[8,-53],[9,-48]],'#544851',1.8);
+  L([[-20,-47],[-17,-44],[-14,-39]],I,1.3);
+  L([[20,-95],[28,-93],[34,-90]],'#52474d',1.05);
+  L([[22,-83],[28,-85],[35,-85],[39,-82]],I,1.4);
+  L([[22,-74],[27,-77],[33,-77],[36,-75]],I,1.5);
+  L([[27,-71],[33,-71],[36,-73]],'#50464b',1.02);
+  L([[37,-54],[36,-50],[40,-48],[44,-48]],I,1.35);
+  if(a>.2){
+   shape(()=>{g.moveTo(31,-38);g.bezierCurveTo(37,-42,46,-40,48,-36);g.bezierCurveTo(50,-30+jaw,47,-25+jaw,43,-23+jaw);g.bezierCurveTo(38,-22+jaw,32,-27,31,-38);},'#29212b',1.6);
+   L([[34,-38],[43,-38],[46,-36]],W,2);
+  }else{
+   L([[25,-35],[31,-39],[37,-40],[42,-39],[48,-36]],I,1.65);
+   L([[28,-33],[34,-35],[41,-34],[46,-32]],'#554752',1.35);
+   L([[29,-31],[34,-29],[40,-28]],I,1.25);
+  }
+  L([[21,-34],[21,-28],[25,-24]],'#544c50',1.25);
+  L([[28,-20+jaw*.6],[30,-16+jaw*.65]],'#6e6067',1.3);
  }else if(k===8){
   P([[-49,-9],[-45,-83],[-33,-108],[-20,-101],[-9,-113],[8,-103],[24,-112],[41,-94],[48,-9]],'#dad1c8');
   P([[-39,-11],[-34,-81],[-24,-96],[-8,-91],[10,-95],[29,-91],[37,-14]],'#42303f',2);
@@ -484,13 +512,13 @@ for(const [id,x,y,w,h,fn] of menuControls){document.getElementById(id).addEventL
 function canIcon(x,y,z=1){g.save();g.translate(x,y);g.scale(z,z);let c=g.createLinearGradient(-17,0,17,0);c.addColorStop(0,'#c65b1b');c.addColorStop(.5,'#ffb749');c.addColorStop(1,'#b84119');fill(-18,-11,36,24,c,5);stroke(-18,-11,36,24,'#24201b',2,5);ellipse(0,-11,18,6,'#dbe4e8','#20252d',2);ellipse(0,-11,11,3,'#8799a2',null);ellipse(0,4,7,6,'#fff',null);ellipse(-6,-3,3,3,'#fff',null);ellipse(0,-5,3,3,'#fff',null);ellipse(6,-3,3,3,'#fff',null);g.restore()}
 function menu(){
  landscape(true);menuHits.style.display='none';let shade=g.createLinearGradient(0,57,0,540);shade.addColorStop(0,'#20394d66');shade.addColorStop(.6,'#18342f15');shade.addColorStop(1,'#152638dd');fill(0,57,960,483,shade);
- fill(0,0,960,59,'#212c3b');fill(0,56,960,3,'#a9d2c4');txt('Ver.5.7',16,29,17,'#fff','left',3);canIcon(671,29,.72);txt(progress.cans,692,28,22,'#ffe86e','left',3);txt('XP '+progress.xp,942,29,22,'#fff','right',3);
+ fill(0,0,960,59,'#212c3b');fill(0,56,960,3,'#a9d2c4');txt('Ver.5.8',16,29,17,'#fff','left',3);canIcon(671,29,.72);txt(progress.cans,692,28,22,'#ffe86e','left',3);txt('XP '+progress.xp,942,29,22,'#fff','right',3);
  fill(262,72,436,155,'#142637bf',17);stroke(262,72,436,155,'#edca7d',3,17);if(artOK)g.drawImage(art,284,79,392,133);else{txt('わんこ大戦争',480,150,52,'#ffce69','center',9)}
  g.save();g.translate(0,65);stageCastle(83,true,0,0);stageCastle(875,false,0,0);g.restore();
  sprite(1,104,470,100,1,true,clock*4);sprite(0,201,443,75,1,true,clock*6);sprite(0,842,435,122,-1,false,clock*6);sprite(3,755,472,78,-1,false,clock*4);
  fill(16,449,210,36,'#392838',9);txt('敵　ネコ軍団',121,467,17,'#ffd9d5','center',3);fill(734,449,210,36,'#173f54',9);txt('味方　わんこ軍団',839,467,17,'#d7efff','center',3);
  beginnerBadge(18,74,228,82,'menu');noticeBadge(716,74,226,82,'menu');fill(281,234,398,247,'#122536ba',20);stroke(281,234,398,247,'#bad4ba',2,20);
- txt('日本編ボス3体・ボス体力表示！',480,252,15,'#fff','center',2);
+ txt('カオル君を描き直したよ！',480,252,15,'#fff','center',2);
  button('ゲームスタート',306,269,348,62,()=>dailyReady()?openRewards(0,'modes'):screen='modes');
  button('わんこ図鑑',304,345,171,51,()=>{powerTab=0;cardPage=2;screen='dex'});button('れんしゅう',486,345,169,51,()=>openPracticeMenu('menu'));
  button('オプション',325,408,310,49,()=>screen='options');fill(0,492,960,48,'#212c3b');
@@ -534,7 +562,7 @@ function drawBlackVeil(left){
 }
 let practiceBack='menu';
 function openPracticeMenu(back='menu'){practiceBack=back;screen='practiceMenu'}
-function startBossPractice(n){if(!japanFinalBoss(n))return false;start(n,true);s.showcase=true;s.demoBossAt=4.3;s.spawn=6.8;return true}
+function startBossPractice(n,immediate=n===10){if(!japanFinalBoss(n))return false;start(n,true);s.showcase=true;s.demoBossAt=4.3;s.spawn=6.8;if(immediate)spawnBoss(japanFinalBoss(n));return true}
 function battleForm(k){return s?.showcase&&k===28?3:formFor(k)}
 function spawnBoss(kind){
  if(!kind||s.boss)return false;s.boss=true;
@@ -696,7 +724,7 @@ function modes(){shell('ストーリーを選ぶ');fill(0,65,960,475,'#efe0b6');
   ['レジェンド','全16ステージ・2つの章','第1章クリアで解放',0,unlockedLegend(),0,'#c3abd9']
  ];
  choices.forEach(([title,sub,lock,chapterId,open,k,col],i)=>{const x=20+i*232;fill(x,111,220,334,col,14);stroke(x,111,220,334,'#35291f',4,14);txt(title,x+110,151,23,'#fff','center',5);sprite(k,x+110,328,110,1,false,clock*6,Math.max(0,Math.sin(clock*3))*.3);txt(sub,x+110,355,14,'#2b2931');button(open?(chapterId?'基地へ':'ステージへ'):'ロック中',x+9,376,202,52,()=>{if(chapterId){baseMode=chapterId;screen='base'}else openLegend()},open,open?'':lock)});
- txt('カオル君・ニャンダム・ぶんぶん先生まで！',310,489,18,'#453529');button('れんしゅう',599,462,330,62,()=>openPracticeMenu('modes'),true,'日本編のボスも試せる')
+ txt('横顔を描き直し。すぐにボス戦をためせるよ。まで！',310,489,18,'#453529');button('れんしゅう',599,462,330,62,()=>openPracticeMenu('modes'),true,'日本編のボスも試せる')
 };let baseMode=1;function base(){shell('わんこ基地');if(scenery.complete&&scenery.naturalWidth)g.drawImage(scenery,0,65,960,475);else fill(0,65,960,475,'#ecd3a0');fill(20,78,419,407,'#3a291e88',14);beginnerBadge(465,78,220,48,'base');noticeBadge(705,78,225,48,'base');sprite(0,710,410,220,-1,false,clock*3,Math.max(0,Math.sin(clock*2))*.25);sprite(progress.owned.includes(4)?4:progress.owned.includes(1)?1:0,875,420,120,-1,false,clock*3);button('第'+baseMode+'章　戦闘開始！！',32,90,392,70,()=>{mapChapter=baseMode;selected=recommended(mapChapter);screen='map'});button('レジェンドストーリー',32,170,392,67,()=>{openLegend()},unlockedLegend(),unlockedLegend()?'伝説の冒険へ':'日本編 第1章クリアで解放');button('パワーアップ',32,247,392,67,()=>{powerTab=0;cardPage=0;screen='power'});button('キャラクター編成',32,324,392,67,()=>{cardPage=0;screen='team'});button('図鑑・モーション',32,401,392,67,()=>{powerTab=0;cardPage=2;screen='dex'});fill(465,134,463,100,'#fffdf2',18);stroke(465,134,463,100,'#352b20',3,18);path([[687,233],[716,233],[699,254]],'#fffdf2','#352b20',2);txt(tips[tipIndex%tips.length],696,171,21,'#352b20');txt('吹き出し・わんこをタップ！',696,208,15,'#8a6c43');buttons.push({x:465,y:134,w:463,h:100,enabled:true,fn:()=>{tipIndex++;tipTime=clock;beep(520)}});buttons.push({x:570,y:244,w:240,h:190,enabled:true,fn:()=>{tipIndex++;tipTime=clock;beep(520)}});button('わんこガチャ',490,439,430,49,()=>{gachaResult=null;screen='gacha'},true,'ワンチケ '+progress.wanTickets+' ／ レアチケ '+progress.rareTickets);button('ごほうびをもらう',32,490,190,38,()=>openRewards());button('セーブする',232,490,192,38,openSave);button('イベント',490,384,430,45,()=>screen='event',progress.cleared.includes(3));button('ランク '+userRank(),490,492,185,39,()=>openRewards(2));button('統率力 '+regenEnergy()+'/'+ENERGY_MAX,683,492,237,39,()=>openRewards(3))}
 let legendPage=0;
 function openLegend(n=progress.legendNext){if(!unlockedLegend())return false;legendProgress();selected=canPlay(n)&&legendRank(n)>=0?n:progress.legendNext;legendPage=LEGEND2.includes(selected)?1:0;screen='legend';return true}
@@ -822,11 +850,11 @@ function pending(){return missions().filter(m=>m.done&&!claimed(m.id)).length}
 function claimMission(id){let m=missions().find(m=>m.id===id);if(!m||!m.done||claimed(id))return false;progress.beginnerClaimed=Array.isArray(progress.beginnerClaimed)?progress.beginnerClaimed:[];progress.beginnerClaimed.push(id);progress.xp+=m.xp;save();beep(880);return true}
 function openGuide(from,tab=0){guideBack=from;guideTab=tab;screen='beginner'}
 function beginnerBadge(x,y,w,h,from){let gr=g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,'#fff4a4');gr.addColorStop(1,'#63bf62');fill(x,y,w,h,gr,12);stroke(x,y,w,h,'#222b20',4,12);stroke(x+5,y+5,w-10,h-10,'#fff8d9',1.5,8);leaf(x+32,y+h/2,h>60?.82:.53);txt('初心者応援',x+w/2+20,y+h*.36,h>60?23:19,'#fff','center',4);txt('おすすめ',x+w/2+20,y+h*.72,h>60?19:14,'#204628');let n=pending();if(n){ellipse(x+w-8,y+7,13,13,'#e63d30','#fff',2);txt(n,x+w-8,y+7,15,'#fff')}buttons.push({x,y,w,h,enabled:true,fn:()=>openGuide(from)})}
-function noticeBadge(x,y,w,h,from){fill(x,y,w,h,'#fff0cd',12);stroke(x,y,w,h,'#30291d',4,12);fill(x+10,y+10,42,h-20,'#f59b32',6);txt('！',x+31,y+h/2,24,'#fff','center',3);txt('新着・お知らせ',x+w/2+21,y+h*.36,h>60?20:17,'#392519');txt('イベント情報',x+w/2+21,y+h*.73,13,'#88531d');if(progress.newsSeen!=='5.7'){fill(x+w-49,y-7,48,20,'#dc3832',5);txt('NEW',x+w-25,y+3,12,'#fff','center',2)}buttons.push({x,y,w,h,enabled:true,fn:()=>{guideBack=from;progress.newsSeen='5.7';save();screen='news'}})}
+function noticeBadge(x,y,w,h,from){fill(x,y,w,h,'#fff0cd',12);stroke(x,y,w,h,'#30291d',4,12);fill(x+10,y+10,42,h-20,'#f59b32',6);txt('！',x+31,y+h/2,24,'#fff','center',3);txt('新着・お知らせ',x+w/2+21,y+h*.36,h>60?20:17,'#392519');txt('イベント情報',x+w/2+21,y+h*.73,13,'#88531d');if(progress.newsSeen!=='5.8'){fill(x+w-49,y-7,48,20,'#dc3832',5);txt('NEW',x+w-25,y+3,12,'#fff','center',2)}buttons.push({x,y,w,h,enabled:true,fn:()=>{guideBack=from;progress.newsSeen='5.8';save();screen='news'}})}
 function guideShell(name){shell(name);buttons=[];button('もどる',10,9,120,45,()=>screen=guideBack);fill(0,65,960,475,'#e8f2d7')}
 function beginnerView(){guideShell('初心者応援');let gr=g.createLinearGradient(0,65,0,170);gr.addColorStop(0,'#a4e1ff');gr.addColorStop(1,'#d8ef9c');fill(15,75,930,90,gr,12);stroke(15,75,930,90,'#406a37',3,12);leaf(72,120,1);leaf(888,120,1);txt('はじめての わんこ大戦争！',480,103,32,'#fff','center',6);txt('まずは日本編を進めよう。困ったらここを見てね！',480,141,18,'#204c32');button('おすすめ',20,176,450,40,()=>guideTab=0,guideTab!==0);button('初心者ミッション '+pending(),490,176,450,40,()=>guideTab=1,guideTab!==1);
 if(guideTab===0){let all=missions(),m=all.find(m=>!m.done)||all[5];fill(22,230,916,114,'#fff9dc',12);stroke(22,230,916,114,'#a38b4a',2,12);leaf(70,284,.65);txt('次のおすすめ',110,252,18,'#3a772e','left');txt(m.title,110,280,28,'#342b20','left');txt(m.desc,110,313,17,'#624f32','left');button('挑戦！！',718,260,195,54,m.go);let rows=[['福岡県でXPを貯める',()=>guideMap(Math.min(3,progress.next)),progress.cleared.includes(3)],['パワーアップ',()=>{powerTab=0;cardPage=0;screen='power'},true],['毎日の報酬',()=>openRewards(),true],['イベント・XP祭',()=>screen='event',progress.cleared.includes(3)]];rows.forEach((r,i)=>button(r[0],22+(i%2)*465,355+Math.floor(i/2)*64,451,54,r[1],r[2]));txt('ワンコ缶は大切に！ ガチャはゲーム内アイテムだけ。',480,510,17,'#3f5434')}
 else{missions().forEach((m,i)=>{let x=18+(i%2)*466,y=226+Math.floor(i/2)*87;fill(x,y,459,80,'#fffef3',9);stroke(x,y,459,80,claimed(m.id)?'#a3b7a0':'#7e9c59',2,9);txt(m.title,x+12,y+17,17,'#2f402b','left');txt(m.desc,x+12,y+39,13,'#665e43','left');txt('報酬 '+m.xp+' XP',x+12,y+62,16,'#9c591e','left');button(claimed(m.id)?'受取済':m.done?'達成！！':'挑戦',x+330,y+28,118,42,()=>m.done?claimMission(m.id):m.go(),!claimed(m.id))});button('すべて受け取る',302,494,356,38,()=>missions().forEach(m=>claimMission(m.id)),pending()>0)}}
-function newsView(){guideShell('お知らせ・イベント');fill(20,80,920,94,'#fff0b4',12);stroke(20,80,920,94,'#856737',3,12);leaf(65,125,.78);txt('NEW  Ver.5.7 日本編ボスが登場！',120,112,28,'#4a391e','left');txt('カオル君・ニャンダム・ぶんぶん先生',120,145,17,'#6b5534','left');button('くわしく',734,104,185,48,()=>{gachaMode=1;gachaResult=null;screen='gacha'});let rows=[['福岡 XP祭','福岡県クリアで解放／何度でも500 XP',()=>screen='event',progress.cleared.includes(3)],['週替わりレアガチャ','今週の超激レア：'+TYPES[eventPool(false)].name,()=>{gachaMode=1;gachaResult=null;screen='gacha'},true],['毎日ログインボーナス','ワンコ缶5個＋ガチャ券1枚',()=>openRewards(),true]];rows.forEach((r,i)=>{let y=185+i*106;fill(20,y,920,96,'#fffdf1',10);stroke(20,y,920,96,'#b29b68',2,10);txt(r[0],40,y+25,25,'#3b3021','left');txt(r[1],40,y+64,17,'#71583a','left');button(r[3]?'くわしく':'未解放',734,y+22,185,49,r[2],r[3])})}
-window.__wanko={claimDaily,state:()=>({screen,stage,paused,s,progress,selected,zoom,cam,rankUpNote,cardPage}),chapter,canPlay,recommended,nextStage,japanOrder,legendStages:LEGEND_STAGES,legendProgress,openLegend,stageName,start,step,summon,upgrade,cannon,power,basePower,roll,godPower,types:TYPES,save,openSave,eventPool,grantUnlocks,missions,claimMission,openGuide,pending,rarityRates,tierFor,pullRare,legendRateEvent,claimWeek,claimRank,userRank,weekProgress,regenEnergy,useShip,canCost,energyCost,dailyReady,gachaSale,migrateEconomy,rarePool:RARE_POOL,cyclones:CYCLES,pausedOriginals:PAUSED_ORIGINALS,cardTabs:CARD_TABS,cards:CARDS,orderedDraws,levelCap,formFor,formName,unitRole,unitScale,orderByCost,energyReady,claimEnergy,blackVeil,japanFinalBoss,startBossPractice,battleForm};try{if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('view')==='practice')openPracticeMenu('menu');draw();boot.hidden=true;last=performance.now();requestAnimationFrame(frame)}catch(e){fatal(e)}
+function newsView(){guideShell('お知らせ・イベント');fill(20,80,920,94,'#fff0b4',12);stroke(20,80,920,94,'#856737',3,12);leaf(65,125,.78);txt('NEW  Ver.5.8 カオル君を描き直し！',120,112,28,'#4a391e','left');txt('横顔を描き直し。すぐにボス戦をためせるよ。',120,145,17,'#6b5534','left');button('くわしく',734,104,185,48,()=>{gachaMode=1;gachaResult=null;screen='gacha'});let rows=[['福岡 XP祭','福岡県クリアで解放／何度でも500 XP',()=>screen='event',progress.cleared.includes(3)],['週替わりレアガチャ','今週の超激レア：'+TYPES[eventPool(false)].name,()=>{gachaMode=1;gachaResult=null;screen='gacha'},true],['毎日ログインボーナス','ワンコ缶5個＋ガチャ券1枚',()=>openRewards(),true]];rows.forEach((r,i)=>{let y=185+i*106;fill(20,y,920,96,'#fffdf1',10);stroke(20,y,920,96,'#b29b68',2,10);txt(r[0],40,y+25,25,'#3b3021','left');txt(r[1],40,y+64,17,'#71583a','left');button(r[3]?'くわしく':'未解放',734,y+22,185,49,r[2],r[3])})}
+window.__wanko={claimDaily,state:()=>({screen,stage,paused,s,progress,selected,zoom,cam,rankUpNote,cardPage}),chapter,canPlay,recommended,nextStage,japanOrder,legendStages:LEGEND_STAGES,legendProgress,openLegend,stageName,start,step,summon,upgrade,cannon,power,basePower,roll,godPower,types:TYPES,save,openSave,eventPool,grantUnlocks,missions,claimMission,openGuide,pending,rarityRates,tierFor,pullRare,legendRateEvent,claimWeek,claimRank,userRank,weekProgress,regenEnergy,useShip,canCost,energyCost,dailyReady,gachaSale,migrateEconomy,rarePool:RARE_POOL,cyclones:CYCLES,pausedOriginals:PAUSED_ORIGINALS,cardTabs:CARD_TABS,cards:CARDS,orderedDraws,levelCap,formFor,formName,unitRole,unitScale,orderByCost,energyReady,claimEnergy,blackVeil,japanFinalBoss,startBossPractice,battleForm};try{if(typeof location!=='undefined'){const entry=new URLSearchParams(location.search).get('view');if(entry==='kaoru')startBossPractice(10);else if(entry==='practice')openPracticeMenu('menu')}draw();boot.hidden=true;last=performance.now();requestAnimationFrame(frame)}catch(e){fatal(e)}
 })();</script></body></html>
