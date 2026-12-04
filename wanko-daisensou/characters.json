@@ -7,7 +7,7 @@
     "enemy": "ネコ軍団",
     "enemySide": "left",
     "retiredIds": "never reuse",
-    "note": "Ver.5.6: 本家参照キャラ15体を追加。追加キャラのみ第2形態はLv.10、第3形態はLv.30で使用。第2形態までのキャラは公式進化に準拠。",
+    "note": "Ver.5.6: 本家参照キャラ15体を追加。追加キャラのみ第2形態はLv.10、第3形態はLv.30で使用。第2形態までのキャラは公式進化に準拠。 Ver.5.7: 日本編ラスボス各章1体とボスの体力表示を追加。",
     "rarityOrder": [
       "伝説レア",
       "超激レア",
@@ -18,6 +18,11 @@
       10,
       20,
       30
+    ],
+    "japanBosses": [
+      "カオル君",
+      "悪の帝王ニャンダム",
+      "ぶんぶん先生"
     ]
   },
   "characters": [
@@ -822,6 +827,45 @@
         "マモランパサラン"
       ],
       "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R986.html"
+    },
+    {
+      "id": "107",
+      "name": "黒嵐サイクロン",
+      "team": "敵",
+      "status": "レジェンドボス",
+      "art": 6,
+      "design": "レジェンドストーリー「黒嵐の城」の敵。",
+      "attack": "回転攻撃。"
+    },
+    {
+      "id": "108",
+      "name": "カオル君",
+      "team": "敵",
+      "status": "日本編 第1章ボス",
+      "art": 7,
+      "design": "西表島に登場する白い大きな浮遊頭。",
+      "attack": "大きな口を開く。",
+      "source": "https://www.bandai.co.jp/candy/products/2023/4570117911873000.html"
+    },
+    {
+      "id": "109",
+      "name": "悪の帝王ニャンダム",
+      "team": "敵",
+      "status": "日本編 第2章ボス",
+      "art": 8,
+      "design": "角のある赤い魔王。玉座と杯が目印。",
+      "attack": "杯を持ち上げ、遠くまで攻撃する。",
+      "source": "https://www.bandai.co.jp/candy/products/2023/4570117911873000.html"
+    },
+    {
+      "id": "110",
+      "name": "ぶんぶん先生",
+      "team": "敵",
+      "status": "日本編 第3章ボス",
+      "art": 9,
+      "design": "小さな羽と大きな灰色のこぶし。",
+      "attack": "敵城の体力70％以下で出現。専用の体力ゲージを表示。",
+      "source": "https://www.bandai.co.jp/candy/products/2023/4570117911873000.html"
     }
   ]
 }
