@@ -7,12 +7,17 @@
     "enemy": "ネコ軍団",
     "enemySide": "left",
     "retiredIds": "never reuse",
-    "note": "v5.5: 伝説レア→超激レア→激レア→レア。オリジナル9体はガチャに出ません。味方24体の第3形態はデザイン段階。",
+    "note": "Ver.5.6: 本家参照キャラ15体を追加。追加キャラのみ第2形態はLv.10、第3形態はLv.30で使用。第2形態までのキャラは公式進化に準拠。",
     "rarityOrder": [
       "伝説レア",
       "超激レア",
       "激レア",
       "レア"
+    ],
+    "levelCaps": [
+      10,
+      20,
+      30
     ]
   },
   "characters": [
@@ -489,6 +494,334 @@
       "status": "現行ガチャにいない",
       "design": "基本わんこに雷の装飾。",
       "attack": "復活させる場合は要確認"
+    },
+    {
+      "id": "026",
+      "name": "ネコエステ",
+      "team": "味方",
+      "status": "レア",
+      "art": 24,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 155円、役割 アタック。",
+      "attack": "体力 100 / 攻撃 29",
+      "forms": {
+        "first": "ネコエステ",
+        "second": "ネコジェンヌ",
+        "third": "ネコパーフェクト",
+        "thirdConcept": "このゲームではLv.30で使えます。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "ネコエステ",
+        "ネコジェンヌ",
+        "ネコパーフェクト"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R986.html"
+    },
+    {
+      "id": "027",
+      "name": "ねこロッカー",
+      "team": "味方",
+      "status": "レア",
+      "art": 25,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 95円、役割 壁。",
+      "attack": "体力 175 / 攻撃 12",
+      "forms": {
+        "first": "ねこロッカー",
+        "second": "ねこアーティスト",
+        "third": "ねこラーメン道",
+        "thirdConcept": "このゲームではLv.30で使えます。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "ねこロッカー",
+        "ねこアーティスト",
+        "ねこラーメン道"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R986.html"
+    },
+    {
+      "id": "028",
+      "name": "ネコスイマー",
+      "team": "味方",
+      "status": "激レア",
+      "art": 26,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 255円、役割 速攻。",
+      "attack": "体力 164 / 攻撃 63",
+      "forms": {
+        "first": "ネコスイマー",
+        "second": "ネコバタフライ",
+        "third": "ネコ半魚人",
+        "thirdConcept": "このゲームではLv.30で使えます。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "ネコスイマー",
+        "ネコバタフライ",
+        "ネコ半魚人"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R986.html"
+    },
+    {
+      "id": "029",
+      "name": "ねこ寿司",
+      "team": "味方",
+      "status": "激レア",
+      "art": 27,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 290円、役割 壁。",
+      "attack": "体力 435 / 攻撃 29",
+      "forms": {
+        "first": "ねこ寿司",
+        "second": "ねこリーゼント",
+        "third": "ネコ極上",
+        "thirdConcept": "このゲームではLv.30で使えます。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "ねこ寿司",
+        "ねこリーゼント",
+        "ネコ極上"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R986.html"
+    },
+    {
+      "id": "030",
+      "name": "ネコルガ",
+      "team": "味方",
+      "status": "超激レア",
+      "art": 28,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 490円、役割 妨害。",
+      "attack": "体力 360 / 攻撃 82",
+      "forms": {
+        "first": "ネコルガ",
+        "second": "ケサランパサラン",
+        "third": "ウルトラケサラン",
+        "thirdConcept": "このゲームではLv.30で使えます。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "ネコルガ",
+        "ケサランパサラン",
+        "ウルトラケサラン"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R986.html"
+    },
+    {
+      "id": "031",
+      "name": "アシルガ",
+      "team": "味方",
+      "status": "超激レア",
+      "art": 29,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 470円、役割 長射程。",
+      "attack": "体力 305 / 攻撃 91",
+      "forms": {
+        "first": "アシルガ",
+        "second": "アシランパサラン",
+        "third": "アタタタアシラン",
+        "thirdConcept": "このゲームではLv.30で使えます。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "アシルガ",
+        "アシランパサラン",
+        "アタタタアシラン"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R986.html"
+    },
+    {
+      "id": "032",
+      "name": "トゲルガ",
+      "team": "味方",
+      "status": "超激レア",
+      "art": 30,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 590円、役割 アタック。",
+      "attack": "体力 520 / 攻撃 142",
+      "forms": {
+        "first": "トゲルガ",
+        "second": "トゲランパサラン",
+        "third": "デイダラトゲラン",
+        "thirdConcept": "このゲームではLv.30で使えます。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "トゲルガ",
+        "トゲランパサラン",
+        "デイダラトゲラン"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R986.html"
+    },
+    {
+      "id": "033",
+      "name": "バララガ",
+      "team": "味方",
+      "status": "超激レア",
+      "art": 31,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 485円、役割 妨害。",
+      "attack": "体力 365 / 攻撃 74",
+      "forms": {
+        "first": "バララガ",
+        "second": "バラランパサラン",
+        "third": "ピカランバララン",
+        "thirdConcept": "このゲームではLv.30で使えます。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "バララガ",
+        "バラランパサラン",
+        "ピカランバララン"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R986.html"
+    },
+    {
+      "id": "034",
+      "name": "テコルガ",
+      "team": "味方",
+      "status": "超激レア",
+      "art": 32,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 570円、役割 長射程。",
+      "attack": "体力 390 / 攻撃 153",
+      "forms": {
+        "first": "テコルガ",
+        "second": "テサランパサラン",
+        "third": "ムギワラテサラン",
+        "thirdConcept": "このゲームではLv.30で使えます。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "テコルガ",
+        "テサランパサラン",
+        "ムギワラテサラン"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R986.html"
+    },
+    {
+      "id": "035",
+      "name": "ワンダー・モモコ",
+      "team": "味方",
+      "status": "伝説レア",
+      "art": 33,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 575円、役割 アタック。",
+      "attack": "体力 580 / 攻撃 130",
+      "forms": {
+        "first": "ワンダー・モモコ",
+        "second": "キューティー・モモコ",
+        "third": "スターライト・モモコ",
+        "thirdConcept": "このゲームではLv.30で使えます。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "ワンダー・モモコ",
+        "キューティー・モモコ",
+        "スターライト・モモコ"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1030.html"
+    },
+    {
+      "id": "036",
+      "name": "うしわか丸",
+      "team": "味方",
+      "status": "伝説レア",
+      "art": 34,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 555円、役割 アタック。",
+      "attack": "体力 635 / 攻撃 122",
+      "forms": {
+        "first": "うしわか丸",
+        "second": "巨大神兵ベンケイ",
+        "third": null,
+        "thirdConcept": "確認できた公式形態は第2形態まで。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "うしわか丸",
+        "巨大神兵ベンケイ"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1009.html"
+    },
+    {
+      "id": "037",
+      "name": "ねこジュラ",
+      "team": "味方",
+      "status": "レア",
+      "art": 35,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 135円、役割 アタック。",
+      "attack": "体力 160 / 攻撃 24",
+      "forms": {
+        "first": "ねこジュラ",
+        "second": "ねこジュラシッター",
+        "third": "ねこジュラザウルス",
+        "thirdConcept": "このゲームではLv.30で使えます。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "ねこジュラ",
+        "ねこジュラシッター",
+        "ねこジュラザウルス"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R986.html"
+    },
+    {
+      "id": "038",
+      "name": "ネコホッピング",
+      "team": "味方",
+      "status": "レア",
+      "art": 36,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 80円、役割 壁。",
+      "attack": "体力 140 / 攻撃 10",
+      "forms": {
+        "first": "ネコホッピング",
+        "second": "ネコマサイ",
+        "third": "ネコキョンシー",
+        "thirdConcept": "このゲームではLv.30で使えます。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "ネコホッピング",
+        "ネコマサイ",
+        "ネコキョンシー"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R986.html"
+    },
+    {
+      "id": "039",
+      "name": "ネコザイル",
+      "team": "味方",
+      "status": "激レア",
+      "art": 37,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 245円、役割 アタック。",
+      "attack": "体力 240 / 攻撃 69",
+      "forms": {
+        "first": "ネコザイル",
+        "second": "ネコ裸踊り",
+        "third": "ネコカンカン",
+        "thirdConcept": "このゲームではLv.30で使えます。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "ネコザイル",
+        "ネコ裸踊り",
+        "ネコカンカン"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R986.html"
+    },
+    {
+      "id": "040",
+      "name": "マモルガ",
+      "team": "味方",
+      "status": "超激レア",
+      "art": 38,
+      "design": "本家に登場するキャラクターを描き起こし。出撃 535円、役割 妨害。",
+      "attack": "体力 425 / 攻撃 106",
+      "forms": {
+        "first": "マモルガ",
+        "second": "マモランパサラン",
+        "third": null,
+        "thirdConcept": "確認できた公式形態は第2形態まで。",
+        "stage": "playable"
+      },
+      "evolution": [
+        "マモルガ",
+        "マモランパサラン"
+      ],
+      "source": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R986.html"
     }
   ]
 }
